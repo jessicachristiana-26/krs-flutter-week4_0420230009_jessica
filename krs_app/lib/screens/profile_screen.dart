@@ -1,7 +1,12 @@
 import 'package:flutter/material.dart';
-import 'krs_screen.dart';
 
 class ProfileScreen extends StatelessWidget {
+  final String firstName;
+  final String lastName;
+  final String email;
+
+  ProfileScreen(this.firstName, this.lastName, this.email);
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -11,23 +16,8 @@ class ProfileScreen extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Icon(Icons.account_circle, size: 80),
-            SizedBox(height: 10),
-            Text("Nama: Jessica Christiana"),
-            Text("Major: IT"),
-            Text("NIM: 0420230009"),
-            Text("Address: Semarang"),
-            SizedBox(height: 20),
-            ElevatedButton(
-              child: Text("Go to KRS"),
-              onPressed: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => KrsScreen(),
-                  ),
-                );
-              },
-            ),
+            Text("Name: $firstName $lastName"),
+            Text("Email: $email"),
           ],
         ),
       ),
